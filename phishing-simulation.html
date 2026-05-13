@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Security Login Simulation</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #020617);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 380px;
+      background: #1f2937;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #dc2626;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b91c1c;
+    }
+
+    .warning {
+      display: none;
+      margin-top: 20px;
+      background: #7f1d1d;
+      border: 1px solid #ef4444;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .red-flags {
+      display: none;
+      margin-top: 15px;
+      background: #111827;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .small {
+      color: #9ca3af;
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
+    .fake-url {
+      background: #020617;
+      color: #f87171;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="logo">🔐</div>
+
+    <h1>Secure Login</h1>
+
+    <p class="subtitle">Please sign in to verify your account</p>
+
+    <div class="fake-url">
+      https://secure-login-verification.com
+    </div>
+
+    <input type="text" id="username" placeholder="Email or username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="runSimulation()">Login</button>
+
+    <div class="warning" id="warningBox">
+      <strong>⚠ Phishing Simulation Detected</strong>
+      <p>
+        This was a safe educational simulation.
+        No information was collected or stored.
+      </p>
+      <button onclick="showRedFlags()">Show Red Flags</button>
+    </div>
+
+    <div class="red-flags" id="redFlags">
+      <strong>Red Flags:</strong>
+      <ul>
+        <li>Suspicious website address</li>
+        <li>Urgent request to verify account</li>
+        <li>Generic login page</li>
+        <li>No company name or real support contact</li>
+        <li>Asking for sensitive information</li>
+      </ul>
+    </div>
+
+    <p class="small">
+      Educational cyber awareness demo only
+    </p>
+  </div>
+
+  <script>
+    function runSimulation() {
+      const warningBox = document.getElementById("warningBox");
+      warningBox.style.display = "block";
+    }
+
+    function showRedFlags() {
+      const redFlags = document.getElementById("redFlags");
+      redFlags.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
